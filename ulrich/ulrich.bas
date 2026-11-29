@@ -6,7 +6,7 @@
    60 REM * a retro adventure game by: *
    70 REM *       Bruno Vignoli        *
    80 REM *                            *
-   90 REM *       MIT 2023-2024        *
+   90 REM *       MIT 2023-2026        *
   100 REM *                            *
   110 REM ******************************
   120 :
