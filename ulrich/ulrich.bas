@@ -358,13 +358,14 @@
  3580 CLOSE#file
  3590 RETURN
  3600 REM ********** redraw image
- 3610 VDU 24,80;60;239;179;
+ 3605 VDU 26:GCOL 0,15:PLOT 4,79,59:PLOT 101,240,180
+ 3610 VDU 24,80;179;239;60;
  3620 FOR i%=0 TO cpt%
- 3630   IF ?(imcmd+i%)=ASC("c") THEN GCOL 0,15:PLOT 4,79,59:PLOT 101,240,180:GCOL 0,?(imc+i%):PLOT 4,80,60:PLOT 101,239,179
+ 3630   IF ?(imcmd+i%)=ASC("c") THEN GCOL 0,128+?(imc+i%):GCOL 0,?(imc+i%):PLOT 4,80,60:PLOT 101,239,179
  3640   IF ?(imcmd+i%)=ASC("m") THEN GCOL 0,?(imc+i%):PLOT 4,?(imx+i%),?(imy+i%)+50
  3650   IF ?(imcmd+i%)=ASC("p") THEN GCOL 0,?(imc+i%):PLOT 69,?(imx+i%),?(imy+i%)+50
  3660   IF ?(imcmd+i%)=ASC("l") THEN GOSUB 3730
- 3670   IF ?(imcmd+i%)=ASC("f") THEN GCOL 0,?(imc+i%):PLOT 128,?(imx+i%),?(imy+i%)+50
+ 3670   IF ?(imcmd+i%)=ASC("f") THEN fc%=POINT(?(imx+i%),?(imy+i%)+50):GCOL 0,128+fc%:GCOL 0,?(imc+i%):PLOT 133,?(imx+i%),?(imy+i%)+50
  3680   IF ?(imcmd+i%)=ASC("t") THEN GOSUB 3760
  3690   IF ?(imcmd+i%)=ASC("r") THEN GOSUB 3790
  3700   IF ?(imcmd+i%)=ASC("d") THEN GOSUB 3820
