@@ -184,7 +184,7 @@
  1840 msg$="You do not have food!":GOTO 640
  1850 GOTO 640
  1860 REM ***** data *****
- 1870 DATA 26,20,3,6,9 : REM nbverb, nbroom, nbdescr, nbdir, nbobj
+ 1870 DATA 27,20,3,6,10 : REM nbverb, nbroom, nbdescr, nbdir, nbobj
  1880 DATA "N","NORTH"
  1890 DATA "S","SOUTH"
  1900 DATA "E","EAST"
@@ -202,6 +202,7 @@
  2020 DATA "CHECK"
  2030 DATA "EAT"
  2040 DATA "FEED"
+ 2041 DATA "GIVE"
  2050 DATA "SWORD","a sword",-1,1
  2060 DATA "MEAT","meat",-1,1
  2070 DATA "WATER","water",-1,1
@@ -211,6 +212,7 @@
  2110 DATA "DOG","a dog",16,0
  2120 DATA "LEAVES","leaves",11,0
  2130 DATA "CHESTNUTS","chestnuts",0,1
+ 2131 DATA "CRUCIFIX","a crucifix",0,1
  2140 DATA "","",""
  2150 DATA 0,6,2,0,0,0
  2160 DATA "","",""
@@ -247,7 +249,7 @@
  2470 DATA 12,0,0,16,0,18
  2480 DATA "","",""
  2490 DATA 0,0,19,0,17,0
- 2500 DATA "","",""
+ 2500 DATA "You are in a damp cave that smells of","sulfur. A witch stirs her concoction","with a wood stick."
  2510 DATA 0,0,0,18,0,0
  2520 DATA "","",""
  2530 DATA 15,0,0,0,0,0
