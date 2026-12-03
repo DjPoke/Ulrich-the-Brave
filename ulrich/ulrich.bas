@@ -54,7 +54,7 @@
   540 PRINT TAB(0,26);" you start to go...     [ENTER]"
   550 REPEAT:UNTIL INKEY(-74):REPEAT:UNTIL NOT INKEY(-74)
   560 FOR i%=255 TO 100 STEP -15
-  570   SOUND 0,-15,i%,0:SOUND 1,-15,i%-50,0:SOUND 2,-15,i%-100,0
+  570   SOUND 0,-15,i%,1:SOUND 1,-15,i%-50,1:SOUND 2,-15,i%-100,1:PROCdelay(1)
   580 NEXT i%
   590 GOSUB 2880
   600 REM * show the room *
@@ -278,9 +278,10 @@
  2780   FOR t%=1 TO 800:NEXT t%
  2790   COLOUR yellow1%:PRINT TAB(11+i%,2);MID$(a$,i%,1);
  2800   COLOUR blue1%:PRINT TAB(11+i%,3);"=";
- 2810   SOUND 0,-15,i%-1,0
- 2820   SOUND 1,-15,i%-1+50,0
- 2830   SOUND 2,-15,i%-1+100,0
+ 2810   SOUND 0,-15,i%-1,1
+ 2820   SOUND 1,-15,i%-1+50,1
+ 2830   SOUND 2,-15,i%-1+100,1
+ 2835	PROCdelay(1)
  2840 NEXT i%
  2850 COLOUR yellow3%:PRINT TAB(12,2);"Ulrich The Brave"
  2860 COLOUR blue1%:PRINT TAB(12,3);"================"
@@ -345,7 +346,7 @@
  3450 RETURN
  3460 REM ***** sound effects *****
  3470 REM * move *
- 3480 FOR i%=1 TO 3:SOUND 0,-15,RND(10),0:SOUND 1,-15,RND(10)+5,0:SOUND 2,-15,RND(10)+10,0:FOR j%=1 TO 1000:NEXT j%:NEXT i%
+ 3480 FOR i%=1 TO 3:SOUND 0,-15,RND(10),1:SOUND 1,-15,RND(10)+5,1:SOUND 2,-15,RND(10)+10,1:PROCdelay(1):NEXT i%
  3490 RETURN
  3500 REM ***** load vectorial image *****
  3510 f$="images/"+STR$(room%)+".mng"
@@ -383,3 +384,9 @@
  3820 REM draw disc
  3830 GCOL 0,?(imc+i%):PLOT 4,?(imx+i%-1),?(imy+i%-1)+50:PLOT 157,?(imx+i%),?(imy+i%)+50
  3840 RETURN
+ 4000 DEF PROCdelay(D%)
+ 4010 LOCAL T%
+ 4020 T%=TIME
+ 4030 REPEAT
+ 4040 UNTIL TIME-T%>=D%
+ 4050 ENDPROC
