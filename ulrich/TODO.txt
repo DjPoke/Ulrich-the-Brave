@@ -1,4 +1,6 @@
 TODO:
 =====
 
-Draw the witch in 19
+- Faire le prêtre qui bénit l'eau
+- Ajouter un zombi
+- Faire le guardien de prison qui, une fois tué, peut être fouillé pour trouver les clés
